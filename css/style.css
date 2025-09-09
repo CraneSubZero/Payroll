@@ -1,0 +1,276 @@
+/* Windows 7 UI Styling */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.window {
+    background: #f0f0f0;
+    border: 1px solid #999;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    width: 90%;
+    max-width: 800px;
+    min-height: 600px;
+}
+
+.title-bar {
+    background: linear-gradient(to bottom, #4a90e2 0%, #357abd 100%);
+    color: white;
+    padding: 8px 12px;
+    border-radius: 8px 8px 0 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: bold;
+}
+
+.title-bar-controls {
+    display: flex;
+    gap: 4px;
+}
+
+.title-bar-controls button {
+    width: 16px;
+    height: 16px;
+    border: 1px solid #666;
+    background: #f0f0f0;
+    border-radius: 2px;
+    cursor: pointer;
+}
+
+.title-bar-controls button:hover {
+    background: #e0e0e0;
+}
+
+.window-body {
+    padding: 20px;
+}
+
+.tabs {
+    display: flex;
+    border-bottom: 2px solid #ccc;
+    margin-bottom: 20px;
+}
+
+.tab {
+    background: #e0e0e0;
+    border: 1px solid #999;
+    border-bottom: none;
+    padding: 8px 16px;
+    cursor: pointer;
+    font-size: 14px;
+    border-radius: 4px 4px 0 0;
+    margin-right: 2px;
+}
+
+.tab:hover {
+    background: #d0d0d0;
+}
+
+.tab.active {
+    background: #f0f0f0;
+    border-bottom: 2px solid #f0f0f0;
+    margin-bottom: -2px;
+}
+
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+.form {
+    background: white;
+    padding: 20px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    margin-bottom: 20px;
+}
+
+.field-row {
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+}
+
+.field-row label {
+    width: 120px;
+    font-weight: bold;
+    color: #333;
+}
+
+.field-row input,
+.field-row select {
+    flex: 1;
+    padding: 6px 8px;
+    border: 1px solid #999;
+    border-radius: 3px;
+    font-size: 14px;
+}
+
+.field-row input:focus,
+.field-row select:focus {
+    outline: none;
+    border-color: #4a90e2;
+    box-shadow: 0 0 3px rgba(74, 144, 226, 0.3);
+}
+
+.button {
+    background: linear-gradient(to bottom, #4a90e2 0%, #357abd 100%);
+    color: white;
+    border: 1px solid #357abd;
+    padding: 8px 16px;
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.button:hover {
+    background: linear-gradient(to bottom, #357abd 0%, #2c5aa0 100%);
+}
+
+.button:active {
+    background: #2c5aa0;
+}
+
+.employee-list {
+    background: white;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    padding: 20px;
+}
+
+.employee-list h3 {
+    margin-bottom: 15px;
+    color: #333;
+}
+
+.employee-item {
+    background: #f9f9f9;
+    border: 1px solid #ddd;
+    padding: 10px;
+    margin-bottom: 8px;
+    border-radius: 3px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.employee-info {
+    flex: 1;
+}
+
+.employee-info strong {
+    color: #333;
+}
+
+.payroll-result {
+    background: white;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    padding: 20px;
+    margin-top: 20px;
+}
+
+.calculation {
+    background: #f9f9f9;
+    padding: 15px;
+    border-radius: 3px;
+    margin-bottom: 15px;
+}
+
+.calculation p {
+    margin-bottom: 8px;
+    font-size: 16px;
+}
+
+.payslip-result {
+    background: white;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    padding: 20px;
+    margin-top: 20px;
+}
+
+.payslip {
+    background: #f9f9f9;
+    border: 2px solid #333;
+    padding: 20px;
+    border-radius: 4px;
+    font-family: 'Courier New', monospace;
+}
+
+.payslip h3 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #333;
+    font-size: 20px;
+}
+
+.payslip-header {
+    margin-bottom: 20px;
+    border-bottom: 1px solid #ccc;
+    padding-bottom: 10px;
+}
+
+.payslip-details p {
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.payslip-details hr {
+    margin: 10px 0;
+    border: none;
+    border-top: 1px solid #ccc;
+}
+
+.payslip-details p:last-child {
+    font-weight: bold;
+    font-size: 16px;
+    color: #2c5aa0;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .field-row {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .field-row label {
+        width: auto;
+        margin-bottom: 5px;
+    }
+    
+    .field-row input,
+    .field-row select {
+        width: 100%;
+    }
+    
+    .tabs {
+        flex-wrap: wrap;
+    }
+    
+    .tab {
+        margin-bottom: 2px;
+    }
+}
