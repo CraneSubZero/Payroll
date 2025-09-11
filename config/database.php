@@ -6,8 +6,18 @@ $username = 'root';
 $password = '';
 
 try {
-    $pdo = new PDO("mysql:host=$host;dbname=$dbname", $username, $password);
-    $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+    // First connect to MySQL server (no database) to ensure DB exists
+    $serverPdo = new PDO("mysql:host=$host;charset=utf8mb4", $username, $password, [
+        PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION
+    ]);
+
+    // Create database if it does not exist (utf8mb4)
+    $serverPdo->exec("CREATE DATABASE IF NOT EXISTS `$dbname` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci");
+
+    // Connect to the target database with charset
+    $pdo = new PDO("mysql:host=$host;dbname=$dbname;charset=utf8mb4", $username, $password, [
+        PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION
+    ]);
     
     // Create employees table if it doesn't exist
     $createTable = "
@@ -17,7 +27,7 @@ try {
         name VARCHAR(100) NOT NULL,
         position VARCHAR(100) NOT NULL,
         created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-    )";
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci";
     
     $pdo->exec($createTable);
     
@@ -32,12 +42,17 @@ try {
         deductions DECIMAL(10,2) NOT NULL,
         net_pay DECIMAL(10,2) NOT NULL,
         pay_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-        FOREIGN KEY (employee_id) REFERENCES employees(employee_id)
-    )";
+        CONSTRAINT fk_payroll_employee FOREIGN KEY (employee_id) REFERENCES employees(employee_id)
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci";
     
     $pdo->exec($createPayrollTable);
     
 } catch(PDOException $e) {
-    die("Connection failed: " . $e->getMessage());
+    // Ensure JSON error for API calls
+    if (!headers_sent()) {
+        header('Content-Type: application/json');
+    }
+    echo json_encode(['success' => false, 'message' => 'Connection failed: ' . $e->getMessage()]);
+    exit;
 }
 ?>

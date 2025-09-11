@@ -20,9 +20,9 @@
             
             <div class="window-body">
                 <div class="tabs">
-                    <button class="tab active" onclick="showTab('employees')">Employee Management</button>
-                    <button class="tab" onclick="showTab('payroll')">Payroll Input</button>
-                    <button class="tab" onclick="showTab('payslip')">Generate Payslip</button>
+                    <button class="tab active" onclick="showTab('employees', this)">Employee Management</button>
+                    <button class="tab" onclick="showTab('payroll', this)">Payroll Input</button>
+                    <button class="tab" onclick="showTab('payslip', this)">Generate Payslip</button>
                 </div>
                 
                 <!-- Employee Management Tab -->

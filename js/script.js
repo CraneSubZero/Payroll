@@ -1,5 +1,5 @@
 // Tab switching functionality
-function showTab(tabName) {
+function showTab(tabName, clickedEl) {
     // Hide all tab contents
     const tabContents = document.querySelectorAll('.tab-content');
     tabContents.forEach(content => {
@@ -16,7 +16,9 @@ function showTab(tabName) {
     document.getElementById(tabName).classList.add('active');
     
     // Add active class to clicked tab
-    event.target.classList.add('active');
+    if (clickedEl) {
+        clickedEl.classList.add('active');
+    }
     
     // Load data when switching to specific tabs
     if (tabName === 'payroll' || tabName === 'payslip') {
@@ -27,7 +29,18 @@ function showTab(tabName) {
 // Load employees for dropdowns
 function loadEmployees() {
     fetch('api/get_employees.php')
-        .then(response => response.json())
+        .then(async response => {
+            const contentType = response.headers.get('content-type') || '';
+            if (!response.ok) {
+                const text = await response.text();
+                throw new Error(text || 'Failed to load employees');
+            }
+            if (contentType.includes('application/json')) {
+                return response.json();
+            }
+            const text = await response.text();
+            throw new Error(text || 'Unexpected response');
+        })
         .then(data => {
             const payrollSelect = document.getElementById('payroll_emp_id');
             const payslipSelect = document.getElementById('payslip_emp_id');
@@ -50,7 +63,18 @@ function loadEmployees() {
 // Load employee list
 function loadEmployeeList() {
     fetch('api/get_employees.php')
-        .then(response => response.json())
+        .then(async response => {
+            const contentType = response.headers.get('content-type') || '';
+            if (!response.ok) {
+                const text = await response.text();
+                throw new Error(text || 'Failed to load employee list');
+            }
+            if (contentType.includes('application/json')) {
+                return response.json();
+            }
+            const text = await response.text();
+            throw new Error(text || 'Unexpected response');
+        })
         .then(data => {
             const employeeList = document.getElementById('employeeList');
             employeeList.innerHTML = '';
@@ -81,12 +105,24 @@ document.getElementById('employeeForm').addEventListener('submit', function(e) {
         method: 'POST',
         body: formData
     })
-    .then(response => response.json())
+    .then(async response => {
+        const contentType = response.headers.get('content-type') || '';
+        if (contentType.includes('application/json')) {
+            return response.json();
+        }
+        const text = await response.text();
+        try {
+            return JSON.parse(text);
+        } catch (_) {
+            throw new Error(text || 'Unexpected response');
+        }
+    })
     .then(data => {
         if (data.success) {
             alert('Employee added successfully!');
             this.reset();
             loadEmployeeList();
+            loadEmployees();
         } else {
             alert('Error: ' + data.message);
         }
@@ -141,7 +177,18 @@ document.getElementById('savePayroll').addEventListener('click', function() {
         },
         body: JSON.stringify(window.currentPayroll)
     })
-    .then(response => response.json())
+    .then(async response => {
+        const contentType = response.headers.get('content-type') || '';
+        if (contentType.includes('application/json')) {
+            return response.json();
+        }
+        const text = await response.text();
+        try {
+            return JSON.parse(text);
+        } catch (_) {
+            throw new Error(text || 'Unexpected response');
+        }
+    })
     .then(data => {
         if (data.success) {
             alert('Payroll saved successfully!');
@@ -165,7 +212,18 @@ document.getElementById('payslipForm').addEventListener('submit', function(e) {
     const employeeId = document.getElementById('payslip_emp_id').value;
     
     fetch(`api/get_payslip.php?employee_id=${employeeId}`)
-        .then(response => response.json())
+        .then(async response => {
+            const contentType = response.headers.get('content-type') || '';
+            if (contentType.includes('application/json')) {
+                return response.json();
+            }
+            const text = await response.text();
+            try {
+                return JSON.parse(text);
+            } catch (_) {
+                throw new Error(text || 'Unexpected response');
+            }
+        })
         .then(data => {
             if (data.success) {
                 // Populate payslip data
